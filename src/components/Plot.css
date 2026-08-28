@@ -144,10 +144,14 @@
   border-top: 1px dashed color-mix(in srgb, var(--alert) 70%, transparent);
   z-index: 3;
 }
+/* The label straddles the rule at its horizontal centre. A block's name runs
+   from the left and its figures sit at the right, so the middle of the span is
+   the one place a tag on this line never covers either. */
 .plot__limitLabel {
   position: absolute;
-  right: var(--s-3);
-  bottom: 3px;
+  left: 50%;
+  top: 0;
+  transform: translate(-50%, -50%);
   padding: 1px 5px;
   background: var(--ground);
   border: 1px solid color-mix(in srgb, var(--alert) 55%, transparent);
