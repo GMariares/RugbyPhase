@@ -1,0 +1,283 @@
+/* The printout material. Same system, inverted for daylight. */
+.sheet {
+  color-scheme: light;
+  min-height: 100%;
+  background: var(--paper);
+  color: var(--paper-ink);
+  /* the plotter's own ruling, kept faint */
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(18, 28, 26, 0.04) 0 1px,
+    transparent 1px 36px
+  );
+}
+.sheet ::selection {
+  background: rgba(18, 28, 26, 0.16);
+  color: var(--paper-ink);
+}
+.sheet .hatch[data-load='low'] {
+  --hatch-line: var(--paper-load-low);
+  --hatch-field: rgba(44, 95, 150, 0.14);
+}
+.sheet .hatch[data-load='moderate'] {
+  --hatch-line: var(--paper-load-mod);
+  --hatch-field: rgba(154, 112, 5, 0.14);
+}
+.sheet .hatch[data-load='high'] {
+  --hatch-line: var(--paper-load-high);
+  --hatch-field: rgba(189, 63, 22, 0.14);
+}
+
+.sheet__bar {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  padding: var(--s-3) var(--s-5);
+  border-bottom: 1px solid var(--paper-rule);
+  background: var(--paper-raised);
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+
+.sheetBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  height: 32px;
+  padding: 0 var(--s-4);
+  border: 1px solid var(--paper-rule-strong);
+  background: transparent;
+  color: var(--paper-ink);
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color 140ms var(--ease-out);
+}
+.sheetBtn:hover {
+  background: rgba(18, 28, 26, 0.07);
+}
+.sheet :focus-visible {
+  outline: 2px solid var(--paper-ink);
+  outline-offset: 2px;
+}
+
+.sheet__inner {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: var(--s-7) var(--s-5) var(--s-9);
+}
+
+.sheet__head {
+  padding-bottom: var(--s-5);
+  border-bottom: 2px solid var(--paper-ink);
+}
+.sheet__title {
+  font-size: clamp(26px, 5.2vw, 38px);
+  font-weight: 700;
+  line-height: 1.06;
+  letter-spacing: -0.028em;
+  text-wrap: balance;
+}
+.sheet__facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-6);
+  margin: var(--s-5) 0 0;
+}
+.sheet__facts div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.sheet__facts dt {
+  font-family: var(--font-stencil);
+  font-weight: 600;
+  font-size: 11px;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--paper-ink-2);
+}
+.sheet__facts dd {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 600;
+}
+.sheet__flag {
+  margin-top: var(--s-4);
+  display: inline-block;
+  font-family: var(--font-data);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--paper-ink-2);
+  border: 1px dashed var(--paper-rule-strong);
+  padding: 2px 6px;
+}
+
+.sheet__empty {
+  padding: var(--s-7) 0;
+  font-size: 16px;
+  color: var(--paper-ink-2);
+}
+
+.sheetZone {
+  margin-top: var(--s-7);
+  break-inside: avoid;
+}
+.sheetZone__head {
+  display: flex;
+  align-items: baseline;
+  gap: var(--s-4);
+  padding-bottom: var(--s-2);
+  border-bottom: 1px solid var(--paper-rule-strong);
+}
+.sheetZone__name {
+  flex: 1 1 auto;
+  font-size: 20px;
+  letter-spacing: 0.13em;
+  color: var(--paper-ink);
+}
+.sheetZone__span {
+  font-size: 13px;
+  color: var(--paper-ink-2);
+}
+.sheetZone__dash {
+  padding: 0 4px;
+}
+.sheetZone__mins {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.sheetRow {
+  display: grid;
+  grid-template-columns: 76px 10px minmax(0, 1fr) auto;
+  align-items: start;
+  gap: var(--s-4);
+  padding: var(--s-4) 0;
+  border-bottom: 1px solid var(--paper-rule);
+}
+.sheetRow__clock {
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+}
+.sheetRow__mark {
+  align-self: stretch;
+  min-height: 26px;
+  border: 1px solid var(--hatch-line);
+}
+.sheetRow__body {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+.sheetRow__name {
+  font-size: 19px;
+  font-weight: 500;
+  line-height: 1.28;
+  letter-spacing: -0.012em;
+}
+.sheetRow__note {
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--paper-ink-2);
+}
+.sheetRow__side {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+}
+.sheetRow__mins {
+  font-size: 17px;
+  font-weight: 600;
+}
+.sheetRow__load {
+  font-family: var(--font-data);
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 2px 5px;
+  border: 1px solid currentColor;
+  line-height: 1;
+}
+.sheetRow__load[data-load='low'] {
+  color: var(--paper-load-low);
+}
+.sheetRow__load[data-load='moderate'] {
+  color: var(--paper-load-mod);
+}
+.sheetRow__load[data-load='high'] {
+  color: var(--paper-load-high);
+}
+
+.sheet__foot {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--s-5);
+  margin-top: var(--s-6);
+  padding-top: var(--s-4);
+  border-top: 2px solid var(--paper-ink);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+@media (max-width: 640px) {
+  .sheet__inner {
+    padding: var(--s-6) var(--s-4) var(--s-8);
+  }
+  .sheetRow {
+    grid-template-columns: 66px 8px minmax(0, 1fr);
+    grid-template-areas:
+      'clock mark body'
+      'side  mark body';
+    grid-template-rows: auto 1fr;
+    gap: var(--s-2) var(--s-3);
+    padding: var(--s-4) 0;
+  }
+  .sheetRow__clock {
+    grid-area: clock;
+    font-size: 17px;
+  }
+  .sheetRow__mark {
+    grid-area: mark;
+  }
+  .sheetRow__body {
+    grid-area: body;
+  }
+  .sheetRow__side {
+    grid-area: side;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--s-2);
+  }
+  .sheetRow__name {
+    font-size: 17.5px;
+  }
+  .sheetZone__head {
+    flex-wrap: wrap;
+    gap: var(--s-2) var(--s-3);
+  }
+  .sheetZone__name {
+    flex-basis: 100%;
+    font-size: 18px;
+  }
+}
+
+@media print {
+  .sheet__bar {
+    display: none;
+  }
+  .sheet {
+    background: #fff;
+    background-image: none;
+  }
+  .sheet__inner {
+    max-width: none;
+    padding: 0;
+  }
+}

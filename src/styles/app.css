@@ -1,0 +1,220 @@
+/* Shared instrument parts: hatches, controls, rails, grid. */
+
+/* ---------- Load hatch. The data channel: hue AND density AND a text mark,
+     so the value survives greyscale and colour-blind vision. ---------- */
+.hatch {
+  --hatch-line: var(--load-low);
+  --hatch-field: var(--load-low-field);
+  --hatch-gap: 11px;
+  background-color: var(--hatch-field);
+  background-image: repeating-linear-gradient(
+    45deg,
+    var(--hatch-line) 0 1px,
+    transparent 1px var(--hatch-gap)
+  );
+  background-attachment: local;
+}
+.hatch[data-load='low'] {
+  --hatch-line: color-mix(in srgb, var(--load-low) 62%, transparent);
+  --hatch-field: var(--load-low-field);
+  --hatch-gap: 11px;
+}
+.hatch[data-load='moderate'] {
+  --hatch-line: color-mix(in srgb, var(--load-mod) 55%, transparent);
+  --hatch-field: var(--load-mod-field);
+  --hatch-gap: 6.5px;
+}
+.hatch[data-load='high'] {
+  --hatch-line: color-mix(in srgb, var(--load-high) 55%, transparent);
+  --hatch-field: var(--load-high-field);
+  --hatch-gap: 4px;
+}
+
+.load-chip {
+  font-family: var(--font-data);
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 2px 5px;
+  border: 1px solid currentColor;
+  white-space: nowrap;
+  line-height: 1;
+}
+.load-chip[data-load='low'] {
+  color: #7fb2e6;
+}
+.load-chip[data-load='moderate'] {
+  color: #e8bf5e;
+}
+.load-chip[data-load='high'] {
+  color: #ff8a63;
+}
+
+/* ---------- Controls ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  height: 30px;
+  padding: 0 var(--s-4);
+  border: 1px solid var(--rule);
+  background: transparent;
+  color: var(--ink-2);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  transition:
+    color 140ms var(--ease-out),
+    border-color 140ms var(--ease-out),
+    background-color 140ms var(--ease-out);
+}
+.btn:hover:not(:disabled) {
+  color: var(--ink);
+  border-color: var(--rule-strong);
+  background: var(--panel-hi);
+}
+.btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.btn--signal {
+  color: var(--signal);
+  border-color: var(--signal-dim);
+  background: var(--signal-field);
+}
+.btn--signal:hover:not(:disabled) {
+  color: #06110f;
+  background: var(--signal);
+  border-color: var(--signal);
+}
+.btn--danger:hover:not(:disabled) {
+  color: var(--alert);
+  border-color: color-mix(in srgb, var(--alert) 50%, transparent);
+  background: color-mix(in srgb, var(--alert) 10%, transparent);
+}
+.btn--icon {
+  width: 30px;
+  padding: 0;
+  justify-content: center;
+}
+.btn--bare {
+  border-color: transparent;
+}
+.btn--bare:hover:not(:disabled) {
+  border-color: var(--rule);
+}
+
+.field {
+  width: 100%;
+  padding: var(--s-2) 0;
+  border: none;
+  border-bottom: 1px solid var(--rule);
+  background: transparent;
+  color: var(--ink);
+  transition: border-color 140ms var(--ease-out);
+}
+.field:hover {
+  border-bottom-color: var(--rule-strong);
+}
+.field:focus {
+  outline: none;
+  border-bottom-color: var(--signal);
+}
+.field::placeholder {
+  color: var(--ink-3);
+}
+.field--boxed {
+  padding: var(--s-3) var(--s-4);
+  border: 1px solid var(--rule);
+  background: var(--ground-raised);
+}
+.field--boxed:focus {
+  border-color: var(--signal);
+}
+
+.label {
+  display: block;
+  font-family: var(--font-stencil);
+  font-weight: 600;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+/* ---------- The graph ground ---------- */
+.graph {
+  background-image:
+    repeating-linear-gradient(
+      to bottom,
+      var(--grid-minor) 0 1px,
+      transparent 1px calc(var(--px-per-min) * 5 * 1px)
+    ),
+    repeating-linear-gradient(
+      to bottom,
+      var(--grid-major) 0 1px,
+      transparent 1px calc(var(--px-per-min) * 15 * 1px)
+    );
+  background-position: 0 0;
+}
+
+/* ---------- Page furniture ---------- */
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+
+.rail {
+  display: flex;
+  align-items: center;
+  gap: var(--s-5);
+  flex: 0 0 auto;
+  padding: 0 var(--s-5);
+  min-height: var(--rail-h);
+  border-bottom: 1px solid var(--rule);
+  background: var(--ground-raised);
+}
+
+.rail__brand {
+  display: flex;
+  align-items: baseline;
+  gap: var(--s-2);
+  font-family: var(--font-stencil);
+  font-weight: 600;
+  font-size: 17px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink);
+  text-decoration: none;
+}
+.rail__brand span {
+  color: var(--signal);
+}
+
+.meta {
+  font-family: var(--font-data);
+  font-size: 10.5px;
+  letter-spacing: 0.02em;
+  color: var(--ink-3);
+  text-transform: uppercase;
+}
+
+.spacer {
+  flex: 1 1 auto;
+}
+
+.example-flag {
+  font-family: var(--font-data);
+  font-size: 9.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  border: 1px dashed var(--rule-strong);
+  padding: 1px 5px;
+  line-height: 1.4;
+  white-space: nowrap;
+}

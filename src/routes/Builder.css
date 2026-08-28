@@ -1,0 +1,147 @@
+.builderRail {
+  flex: 0 0 auto;
+  border-bottom: 1px solid var(--rule-strong);
+  background: var(--ground-raised);
+}
+
+.builderRail__row {
+  display: flex;
+  align-items: center;
+  gap: var(--s-4);
+  padding: var(--s-3) var(--s-5);
+}
+.builderRail__row--instrument {
+  gap: var(--s-6);
+  padding-top: 0;
+  padding-bottom: var(--s-4);
+}
+
+.builderRail__name {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 34ch;
+  padding: 2px 0;
+  border: none;
+  border-bottom: 1px solid transparent;
+  background: transparent;
+  color: var(--ink);
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -0.012em;
+}
+.builderRail__name:hover {
+  border-bottom-color: var(--rule);
+}
+.builderRail__name:focus {
+  outline: none;
+  border-bottom-color: var(--signal);
+}
+
+.inputPair {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  flex: 0 0 auto;
+}
+.inputPair .field {
+  width: 130px;
+  font-size: 13px;
+}
+.inputPair--narrow .field {
+  width: 64px;
+}
+
+.builderRail__profile {
+  flex: 1 1 auto;
+  min-width: 120px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.readout {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 1px;
+  padding-left: var(--s-5);
+  border-left: 1px solid var(--rule);
+}
+.readout__value {
+  font-size: 25px;
+  font-weight: 600;
+  line-height: 1.05;
+  color: var(--ink);
+}
+.readout__note {
+  font-size: 10px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.readout[data-over='true'] .readout__value {
+  color: var(--alert);
+}
+.readout[data-over='true'] .readout__note {
+  color: var(--alert);
+}
+
+.builderBody {
+  flex: 1 1 auto;
+  display: flex;
+  min-height: 0;
+}
+
+.missing {
+  max-width: 46ch;
+  margin: var(--s-9) auto;
+  padding: 0 var(--s-5);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--s-5);
+}
+.missing h1 {
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+.missing p {
+  color: var(--ink-2);
+  line-height: 1.6;
+}
+
+@media (max-width: 900px) {
+  .builderRail__row {
+    gap: var(--s-3);
+    padding: var(--s-3) var(--s-4);
+  }
+  .builderRail__row--instrument {
+    gap: var(--s-4);
+    flex-wrap: wrap;
+  }
+  .builderRail__name {
+    font-size: 16px;
+    max-width: none;
+    flex: 1 1 auto;
+  }
+  .inputPair .field {
+    width: 108px;
+  }
+  .builderRail__profile {
+    order: 3;
+    flex: 1 1 180px;
+  }
+  .readout {
+    order: 4;
+    flex: 0 0 auto;
+    padding-left: var(--s-4);
+  }
+  .readout__value {
+    font-size: 20px;
+  }
+  .builderRail__row:first-child {
+    flex-wrap: wrap;
+  }
+}

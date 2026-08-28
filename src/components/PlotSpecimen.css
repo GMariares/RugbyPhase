@@ -1,0 +1,80 @@
+.specimen {
+  margin: 0;
+  --px-per-min: 5;
+}
+
+.specimen__frame {
+  position: relative;
+  display: grid;
+  grid-template-columns: 46px 74px minmax(0, 1fr);
+  border-top: 1px solid var(--rule-strong);
+  border-bottom: 1px solid var(--rule-strong);
+}
+
+.specimen__axis,
+.specimen__zones,
+.specimen__field {
+  position: relative;
+}
+.specimen__axis,
+.specimen__zones {
+  border-right: 1px solid var(--rule);
+  background: var(--ground-raised);
+}
+
+.specimen__tick {
+  position: absolute;
+  right: 6px;
+  top: 0;
+  transform: translateY(-0.6em);
+  font-size: 9.5px;
+  color: var(--ink-3);
+}
+.specimen__tick:first-child {
+  transform: none;
+}
+
+.specimen__zone {
+  position: absolute;
+  left: 0;
+  right: 0;
+  padding: 5px 8px;
+  border-top: 1px solid var(--rule-strong);
+  font-size: 10px;
+  letter-spacing: 0.09em;
+  color: var(--ink-2);
+  overflow: hidden;
+}
+
+.specimen__block {
+  position: absolute;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+  padding: 0 var(--s-3);
+  border-top: 1px solid var(--rule-strong);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.4);
+  overflow: hidden;
+}
+.specimen__name {
+  font-size: 11.5px;
+  color: var(--ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.specimen__mins {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.specimen__caption {
+  margin-top: var(--s-3);
+  font-size: 10px;
+  text-transform: none;
+  letter-spacing: 0.01em;
+}

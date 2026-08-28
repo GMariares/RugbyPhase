@@ -1,0 +1,77 @@
+/* RugbyPhase — Session Telemetry
+   The instrument ground (lab) and the printout ground (pitch) are the same
+   system in two materials. Every value below is a role, never a one-off. */
+
+:root {
+  /* ---- Instrument ground: the lab screen ---- */
+  --ground: #0a0d0c;
+  --ground-raised: #0f1413;
+  --panel: #131a18;
+  --panel-hi: #18201e;
+
+  /* Graph grid. Minor = 5 min, major = 15 min. */
+  --grid-minor: rgba(128, 162, 152, 0.075);
+  --grid-major: rgba(128, 162, 152, 0.17);
+  --rule: rgba(128, 162, 152, 0.24);
+  --rule-strong: rgba(128, 162, 152, 0.42);
+
+  --ink: #e6ece9;
+  --ink-2: #9fb0aa;
+  --ink-3: #7b8d87;
+
+  /* ---- Load ramp. Data only. Never decoration, never state. ---- */
+  --load-low: #3a76b8;
+  --load-mod: #d9a428;
+  --load-high: #e3562b;
+  --load-low-field: rgba(58, 118, 184, 0.17);
+  --load-mod-field: rgba(217, 164, 40, 0.15);
+  --load-high-field: rgba(227, 86, 43, 0.15);
+
+  /* ---- Signal. Live, focused, in-hand. Reserved; never carries data. ---- */
+  --signal: #4fd6c1;
+  --signal-dim: rgba(79, 214, 193, 0.24);
+  --signal-field: rgba(79, 214, 193, 0.1);
+
+  --alert: #ff6b4a;
+
+  /* ---- Printout ground: the sheet taken to the pitch ---- */
+  --paper: #f1efe7;
+  --paper-raised: #f7f6f1;
+  --paper-ink: #121c1a;
+  --paper-ink-2: #4c5b56;
+  --paper-rule: rgba(18, 28, 26, 0.16);
+  --paper-rule-strong: rgba(18, 28, 26, 0.34);
+  --paper-load-low: #2c5f96;
+  --paper-load-mod: #9a7005;
+  --paper-load-high: #bd3f16;
+
+  /* ---- Type ---- */
+  --font-ui: 'Archivo Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-stencil: 'Barlow Condensed', 'Archivo Variable', ui-sans-serif, sans-serif;
+  --font-data: 'Martian Mono Variable', ui-monospace, 'SFMono-Regular', monospace;
+
+  /* ---- Space: a single 4px rhythm ---- */
+  --s-1: 2px;
+  --s-2: 4px;
+  --s-3: 8px;
+  --s-4: 12px;
+  --s-5: 16px;
+  --s-6: 24px;
+  --s-7: 32px;
+  --s-8: 48px;
+  --s-9: 64px;
+
+  /* ---- Plot geometry. One minute is a real distance. ---- */
+  --px-per-min: 7;
+  --axis-w: 76px;
+  --rail-h: 60px;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (max-width: 900px) {
+  :root {
+    --px-per-min: 5.4;
+    --axis-w: 54px;
+  }
+}

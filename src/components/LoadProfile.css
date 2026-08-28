@@ -1,0 +1,60 @@
+.profile {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  width: 100%;
+  min-width: 60px;
+}
+
+.profile__baseline {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 1px;
+  background: var(--rule-strong);
+}
+
+.profile__track {
+  display: flex;
+  align-items: flex-end;
+  height: 100%;
+  gap: 0;
+}
+
+.profile__zone {
+  display: flex;
+  align-items: flex-end;
+  height: 100%;
+  min-width: 0;
+  border-right: 1px solid var(--rule);
+}
+.profile__zone:last-child {
+  border-right: none;
+}
+
+.profile__seg {
+  display: block;
+  min-width: 1px;
+  border: none;
+  border-top: 1px solid var(--hatch-line);
+  padding: 0;
+  transition: filter 140ms var(--ease-out);
+}
+
+button.profile__seg {
+  cursor: pointer;
+}
+button.profile__seg:hover {
+  filter: brightness(1.55);
+}
+
+.profile__limit {
+  position: absolute;
+  top: -2px;
+  bottom: -2px;
+  width: 1px;
+  background: var(--alert);
+}
+
+.profile--empty {
+  opacity: 0.5;
+}
