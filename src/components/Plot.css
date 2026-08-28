@@ -208,6 +208,16 @@
   padding: var(--s-5);
   border-top: 1px solid var(--rule);
 }
+.plot__tail .hint {
+  max-width: 62ch;
+}
+.plot__tail kbd {
+  font-family: var(--font-data);
+  font-size: 10.5px;
+  padding: 1px 4px;
+  border: 1px solid var(--rule-strong);
+  color: var(--ink-2);
+}
 
 /* ---------- blocks: height IS duration ---------- */
 .block {
@@ -333,6 +343,35 @@
   background: rgba(10, 13, 12, 0.55);
 }
 
+/* The snap mark: a rule draws along the edge the duration just landed on,
+   then clears. Exponential ease-out from an already-visible page. */
+@keyframes snapRule {
+  0% {
+    transform: scaleX(0);
+    opacity: 1;
+  }
+  70% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scaleX(1);
+    opacity: 0;
+  }
+}
+.block__snap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--signal);
+  transform-origin: left center;
+  animation: snapRule 620ms var(--ease-out);
+  pointer-events: none;
+  z-index: 8;
+}
+
 .block__resize {
   position: absolute;
   left: 0;
@@ -377,6 +416,31 @@
   }
   .block__side {
     gap: var(--s-2);
+  }
+  /* Generous touch targets without disturbing the coordinate space:
+     the hit area grows past the drawn control. */
+  .block__controls .btn,
+  .block .load-chip,
+  .plot__zoneTools .btn {
+    position: relative;
+  }
+  .block__controls .btn::after,
+  .block .load-chip::after,
+  .plot__zoneTools .btn::after {
+    content: '';
+    position: absolute;
+    inset: -9px -5px;
+  }
+  .block__controls .btn {
+    width: 32px;
+    height: 28px;
+  }
+  .block[data-size='tight'] .block__controls .btn {
+    height: 22px;
+  }
+  .plot__zoneTools .btn {
+    width: 28px;
+    height: 26px;
   }
   .plot__zone {
     padding: var(--s-2) var(--s-3);

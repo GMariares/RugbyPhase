@@ -1,0 +1,25 @@
+.loadKey {
+  display: flex;
+  align-items: center;
+  gap: var(--s-4);
+}
+
+.loadKey__item {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+}
+
+.loadKey__swatch {
+  width: 15px;
+  height: 9px;
+  border: 1px solid var(--hatch-line);
+}
+
+.loadKey__label {
+  font-family: var(--font-data);
+  font-size: 9px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}

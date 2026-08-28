@@ -69,6 +69,32 @@ export function Plot({
   const contentRef = useRef<HTMLDivElement>(null);
   const [resize, setResize] = useState<{ blockId: string; minutes: number } | null>(null);
   const [drag, setDrag] = useState<DragState | null>(null);
+  /* The snap is the signature moment: a duration lands on a 5-minute tick and
+     the instrument registers it. `n` remounts the mark so a second snap on the
+     same block replays rather than sitting still. */
+  const [snap, setSnap] = useState<{ id: string; n: number } | null>(null);
+  const snapTimer = useRef<number | null>(null);
+
+  const flashSnap = useCallback((id: string) => {
+    setSnap((current) => ({ id, n: (current?.n ?? 0) + 1 }));
+    if (snapTimer.current) window.clearTimeout(snapTimer.current);
+    snapTimer.current = window.setTimeout(() => setSnap(null), 620);
+  }, []);
+
+  useEffect(
+    () => () => {
+      if (snapTimer.current) window.clearTimeout(snapTimer.current);
+    },
+    [],
+  );
+
+  const setMinutes = useCallback(
+    (blockId: string, minutes: number) => {
+      updateBlock(session.id, blockId, { minutes });
+      flashSnap(blockId);
+    },
+    [session.id, flashSnap],
+  );
 
   const layout = useMemo(
     () => layoutSession(session, resize, drag?.blockId ?? null),
@@ -102,6 +128,7 @@ export function Plot({
       setResize((current) => {
         if (current && current.minutes !== minutes) {
           updateBlock(session.id, blockId, { minutes: current.minutes });
+          flashSnap(blockId);
         }
         return null;
       });
@@ -171,11 +198,11 @@ export function Plot({
     }
     if (event.key === '+' || event.key === '=') {
       event.preventDefault();
-      updateBlock(session.id, blockId, { minutes: minutes + STEP });
+      setMinutes(blockId, minutes + STEP);
     }
     if (event.key === '-' || event.key === '_') {
       event.preventDefault();
-      updateBlock(session.id, blockId, { minutes: minutes - STEP });
+      setMinutes(blockId, minutes - STEP);
     }
     if (event.key === 'Delete' || event.key === 'Backspace') {
       event.preventDefault();
@@ -382,11 +409,7 @@ export function Plot({
                         type="button"
                         className="btn btn--icon btn--bare"
                         disabled={block.minutes <= MIN_BLOCK}
-                        onClick={() =>
-                          updateBlock(session.id, block.id, {
-                            minutes: block.minutes - STEP,
-                          })
-                        }
+                        onClick={() => setMinutes(block.id, block.minutes - STEP)}
                         title="5 minutes shorter"
                       >
                         <Icon name="minus" size={13} />
@@ -396,11 +419,7 @@ export function Plot({
                         type="button"
                         className="btn btn--icon btn--bare"
                         disabled={block.minutes >= MAX_BLOCK}
-                        onClick={() =>
-                          updateBlock(session.id, block.id, {
-                            minutes: block.minutes + STEP,
-                          })
-                        }
+                        onClick={() => setMinutes(block.id, block.minutes + STEP)}
                         title="5 minutes longer"
                       >
                         <Icon name="plus" size={13} />
@@ -420,6 +439,10 @@ export function Plot({
                       </button>
                     </div>
                   </div>
+
+                  {snap?.id === block.id && (
+                    <span className="block__snap" key={snap.n} aria-hidden="true" />
+                  )}
 
                   <button
                     type="button"
@@ -473,9 +496,11 @@ export function Plot({
             <Icon name="plus" size={14} />
             Add zone
           </button>
-          <span className="meta">
-            Drag a block to move it · drag its bottom edge to change the duration
-          </span>
+          <p className="hint">
+            Drag a block to move it, or its bottom edge to change the duration.
+            Keyboard: <kbd>+</kbd> and <kbd>−</kbd> resize, <kbd>Alt</kbd> with the
+            arrow keys moves.
+          </p>
         </div>
       </div>
     </div>

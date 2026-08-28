@@ -1,9 +1,10 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { useSession, updateSession } from '../lib/store';
 import { formatDuration, sessionMinutes } from '../lib/time';
 import { Plot } from '../components/Plot';
 import { LoadProfile } from '../components/LoadProfile';
+import { LoadKey } from '../components/LoadKey';
 import { LibraryPanel } from '../components/LibraryPanel';
 import { Icon } from '../components/Icon';
 import './Builder.css';
@@ -14,6 +15,19 @@ export function Builder() {
   const [selected, setSelected] = useState<string | null>(null);
   const [libraryOpen, setLibraryOpen] = useState(false);
   const [targetZone, setTargetZone] = useState<string>('');
+  const total = session ? sessionMinutes(session) : 0;
+
+  /* The other half of the snap: the running total re-arms whenever the plot
+     changes underneath it. Keyed remount so it replays, skipped on first paint. */
+  const [pulse, setPulse] = useState(0);
+  const firstPaint = useRef(true);
+  useEffect(() => {
+    if (firstPaint.current) {
+      firstPaint.current = false;
+      return;
+    }
+    setPulse((count) => count + 1);
+  }, [total]);
 
   if (!session) {
     return (
@@ -37,7 +51,6 @@ export function Builder() {
     );
   }
 
-  const total = sessionMinutes(session);
   const difference = total - session.budgetMinutes;
   const zoneForLibrary = targetZone || session.zones[0]?.id || '';
 
@@ -127,12 +140,17 @@ export function Builder() {
           </label>
 
           <div className="builderRail__profile">
-            <span className="label">Load profile</span>
+            <div className="builderRail__profileHead">
+              <span className="label">Load profile</span>
+              <LoadKey />
+            </div>
             <LoadProfile session={session} height={30} interactive onPick={focusBlock} />
           </div>
 
           <div className="readout" data-over={difference > 0 ? 'true' : undefined}>
-            <span className="readout__value fig">{formatDuration(total)}</span>
+            <span className="readout__value fig" key={pulse}>
+              {formatDuration(total)}
+            </span>
             <span className="readout__note fig">
               {difference === 0
                 ? 'on the limit'

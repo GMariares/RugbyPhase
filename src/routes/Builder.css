@@ -58,6 +58,12 @@
   flex-direction: column;
   gap: 3px;
 }
+.builderRail__profileHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-4);
+}
 
 .readout {
   flex: 0 0 auto;
@@ -68,7 +74,18 @@
   padding-left: var(--s-5);
   border-left: 1px solid var(--rule);
 }
+@keyframes rearm {
+  0% {
+    opacity: 0.3;
+    transform: translateY(-3px);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
 .readout__value {
+  animation: rearm 460ms var(--ease-out);
   font-size: 25px;
   font-weight: 600;
   line-height: 1.05;

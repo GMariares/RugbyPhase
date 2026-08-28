@@ -10,8 +10,8 @@
   --panel-hi: #18201e;
 
   /* Graph grid. Minor = 5 min, major = 15 min. */
-  --grid-minor: rgba(128, 162, 152, 0.075);
-  --grid-major: rgba(128, 162, 152, 0.17);
+  --grid-minor: rgba(128, 162, 152, 0.13);
+  --grid-major: rgba(128, 162, 152, 0.3);
   --rule: rgba(128, 162, 152, 0.24);
   --rule-strong: rgba(128, 162, 152, 0.42);
 

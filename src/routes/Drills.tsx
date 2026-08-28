@@ -211,9 +211,9 @@ export function Drills() {
 
             {hasExamples(db) && (
               <div className="indexFoot">
-                <span className="meta">
+                <p className="hint">
                   Example drills are written to show the library at work.
-                </span>
+                </p>
                 <button type="button" className="btn" onClick={clearExamples}>
                   Clear examples
                 </button>

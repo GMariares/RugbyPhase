@@ -12,6 +12,7 @@ import { formatDate, formatDuration, sessionMinutes } from '../lib/time';
 import { LoadProfile } from '../components/LoadProfile';
 import { Icon } from '../components/Icon';
 import { PlotSpecimen } from '../components/PlotSpecimen';
+import { LoadKey } from '../components/LoadKey';
 import './Sessions.css';
 
 export function Sessions() {
@@ -69,14 +70,20 @@ export function Sessions() {
               account. Example content is labelled and can be cleared in one action.
             </p>
             </div>
-            <PlotSpecimen />
+            <div className="firstRun__demo">
+              <PlotSpecimen />
+              <LoadKey />
+            </div>
           </div>
         ) : (
           <>
             <div className="indexHead">
               <span className="label">When</span>
               <span className="label">Session</span>
-              <span className="label indexHead__shape">Shape</span>
+              <span className="indexHead__shape">
+                <span className="label">Shape</span>
+                <LoadKey />
+              </span>
               <span className="label indexHead__total">Total</span>
               <span />
             </div>
@@ -162,9 +169,9 @@ export function Sessions() {
 
             {hasExamples(db) && (
               <div className="indexFoot">
-                <span className="meta">
+                <p className="hint">
                   Some of this is example content, written to show the plot at work.
-                </span>
+                </p>
                 <button type="button" className="btn" onClick={clearExamples}>
                   Clear examples
                 </button>

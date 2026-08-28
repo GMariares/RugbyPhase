@@ -88,6 +88,16 @@ await run('mobile', MOBILE, async (page) => {
   await page.waitForSelector('.sheetRow');
   await settle(page);
   await page.screenshot({ path: `${OUT}/mobile-plan.png`, fullPage: true });
+
+  await page.goto(`${BASE}/drills`, { waitUntil: 'networkidle' });
+  await settle(page);
+  await page.screenshot({ path: `${OUT}/mobile-drills.png`, fullPage: true });
+
+  await page.goto(`${BASE}/`, { waitUntil: 'networkidle' });
+  await page.evaluate(() => localStorage.clear());
+  await page.reload({ waitUntil: 'networkidle' });
+  await settle(page);
+  await page.screenshot({ path: `${OUT}/mobile-empty.png`, fullPage: true });
 });
 
 await browser.close();
