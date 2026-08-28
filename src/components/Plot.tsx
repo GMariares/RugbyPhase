@@ -31,6 +31,21 @@ function usePxPerMin(): number {
   return ppm;
 }
 
+/* A dragged block is lifted out of the layout while it moves, so the element
+   that received the pointerdown unmounts mid-drag. The listeners therefore
+   live on the window, never on that element. */
+function attach(move: (event: PointerEvent) => void, end: () => void) {
+  window.addEventListener('pointermove', move);
+  window.addEventListener('pointerup', end);
+  window.addEventListener('pointercancel', end);
+}
+
+function detach(move: (event: PointerEvent) => void, end: () => void) {
+  window.removeEventListener('pointermove', move);
+  window.removeEventListener('pointerup', end);
+  window.removeEventListener('pointercancel', end);
+}
+
 interface DragState {
   blockId: string;
   startOffset: number;
@@ -74,8 +89,6 @@ export function Plot({
     event.preventDefault();
     event.stopPropagation();
     const startY = event.clientY;
-    const target = event.currentTarget as HTMLElement;
-    target.setPointerCapture(event.pointerId);
 
     const move = (moveEvent: PointerEvent) => {
       const raw = minutes + (moveEvent.clientY - startY) / ppm;
@@ -92,13 +105,9 @@ export function Plot({
         }
         return null;
       });
-      target.removeEventListener('pointermove', move);
-      target.removeEventListener('pointerup', end);
-      target.removeEventListener('pointercancel', end);
+      detach(move, end);
     };
-    target.addEventListener('pointermove', move);
-    target.addEventListener('pointerup', end);
-    target.addEventListener('pointercancel', end);
+    attach(move, end);
   };
 
   /* ---- reorder: lift a block and drop it into a slot ---- */
@@ -108,8 +117,6 @@ export function Plot({
     const startY = event.clientY;
     const rect = contentRef.current?.getBoundingClientRect();
     const grabWithin = rect ? (startY - rect.top) / ppm - offset : 0;
-    const target = event.currentTarget as HTMLElement;
-    target.setPointerCapture(event.pointerId);
     onSelect(blockId);
 
     let latest: DragState = { blockId, startOffset: offset, grabWithin, dy: 0, slot: null };
@@ -138,13 +145,9 @@ export function Plot({
         moveBlock(session.id, blockId, latest.slot.zoneId, latest.slot.index);
       }
       setDrag(null);
-      target.removeEventListener('pointermove', move);
-      target.removeEventListener('pointerup', end);
-      target.removeEventListener('pointercancel', end);
+      detach(move, end);
     };
-    target.addEventListener('pointermove', move);
-    target.addEventListener('pointerup', end);
-    target.addEventListener('pointercancel', end);
+    attach(move, end);
   };
 
   const slotsRef = useRef<Slot[]>(slots);
