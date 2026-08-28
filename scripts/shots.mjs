@@ -68,7 +68,7 @@ await run('motion', DESKTOP, async (page) => {
   await block.click();
   await settle(page);
   await block.getByTitle('5 minutes longer').click();
-  await page.waitForTimeout(150);
+  await page.waitForTimeout(90);
   await page.screenshot({ path: `${OUT}/desktop-motion.png`, animations: 'allow' });
 });
 

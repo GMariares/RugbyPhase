@@ -1,7 +1,7 @@
 import { useMemo, useRef, useState } from 'react';
 import type { Load, Session } from '../lib/types';
 import { LOADS, LOAD_LABEL } from '../lib/types';
-import { addBlock, createDrill, loadExamples, useDB } from '../lib/store';
+import { addBlock, addZone, createDrill, loadExamples, useDB } from '../lib/store';
 import { Icon } from './Icon';
 import './LibraryPanel.css';
 
@@ -52,10 +52,19 @@ export function LibraryPanel({
 
   const zone = session.zones.find((entry) => entry.id === targetZoneId) ?? session.zones[0];
 
+  /* A drill has to land somewhere. If every zone has been deleted, the first
+     one is created rather than letting the click do nothing. */
+  const landingZone = (): string => {
+    if (zone) return zone.id;
+    const created = addZone(session.id, 'Warm-up');
+    onZoneChange(created);
+    return created;
+  };
+
   const place = (drillId: string) => {
     const drill = db.drills.find((entry) => entry.id === drillId);
-    if (!drill || !zone) return;
-    addBlock(session.id, zone.id, {
+    if (!drill) return;
+    addBlock(session.id, landingZone(), {
       drillId: drill.id,
       name: drill.name,
       minutes: drill.defaultMinutes,
@@ -67,7 +76,7 @@ export function LibraryPanel({
 
   const createAndPlace = () => {
     const name = draftName.trim();
-    if (!name || !zone) return;
+    if (!name) return;
     const drill = createDrill({
       name,
       detail: '',
@@ -75,7 +84,7 @@ export function LibraryPanel({
       load: draftLoad,
       tags: [],
     });
-    addBlock(session.id, zone.id, {
+    addBlock(session.id, landingZone(), {
       drillId: drill.id,
       name: drill.name,
       minutes: drill.defaultMinutes,
@@ -100,18 +109,24 @@ export function LibraryPanel({
         <label className="label" htmlFor="library-zone">
           Placing into
         </label>
-        <select
-          id="library-zone"
-          className="field field--boxed"
-          value={zone?.id ?? ''}
-          onChange={(event) => onZoneChange(event.target.value)}
-        >
-          {session.zones.map((entry) => (
-            <option key={entry.id} value={entry.id}>
-              {entry.name}
-            </option>
-          ))}
-        </select>
+        {session.zones.length === 0 ? (
+          <p className="hint library__noZone">
+            This session has no zones yet. The first drill you add starts one.
+          </p>
+        ) : (
+          <select
+            id="library-zone"
+            className="field field--boxed"
+            value={zone?.id ?? ''}
+            onChange={(event) => onZoneChange(event.target.value)}
+          >
+            {session.zones.map((entry) => (
+              <option key={entry.id} value={entry.id}>
+                {entry.name}
+              </option>
+            ))}
+          </select>
+        )}
       </div>
 
       <div className="library__search">
@@ -174,7 +189,7 @@ export function LibraryPanel({
                 <Icon name={added === drill.id ? 'check' : 'plus'} size={15} />
               </span>
               <span className="vh">
-                Add {drill.name} to {zone?.name}
+                Add {drill.name} to {zone ? zone.name : 'a new zone'}
               </span>
             </button>
           </li>

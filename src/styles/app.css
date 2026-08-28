@@ -42,13 +42,13 @@
   line-height: 1;
 }
 .load-chip[data-load='low'] {
-  color: #7fb2e6;
+  color: var(--load-low-mark);
 }
 .load-chip[data-load='moderate'] {
-  color: #e8bf5e;
+  color: var(--load-mod-mark);
 }
 .load-chip[data-load='high'] {
-  color: #ff8a63;
+  color: var(--load-high-mark);
 }
 
 /* ---------- Controls ---------- */
@@ -85,7 +85,7 @@
   background: var(--signal-field);
 }
 .btn--signal:hover:not(:disabled) {
-  color: #06110f;
+  color: var(--on-signal);
   background: var(--signal);
   border-color: var(--signal);
 }

@@ -134,7 +134,7 @@ ol {
   z-index: 200;
   padding: var(--s-3) var(--s-4);
   background: var(--signal);
-  color: #04100d;
+  color: var(--on-signal);
   font-weight: 600;
   transform: translateY(-200%);
 }

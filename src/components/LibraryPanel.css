@@ -28,6 +28,12 @@
   margin-bottom: var(--s-2);
 }
 
+.library__noZone {
+  margin-top: var(--s-2);
+  padding: var(--s-3) var(--s-4);
+  border: 1px dashed var(--rule-strong);
+}
+
 .library__search {
   display: flex;
   align-items: center;
@@ -212,15 +218,15 @@
   color: var(--ink);
 }
 .segmented__item[data-on='true'][data-load='low'] {
-  color: #7fb2e6;
+  color: var(--load-low-mark);
   background: var(--load-low-field);
 }
 .segmented__item[data-on='true'][data-load='moderate'] {
-  color: #e8bf5e;
+  color: var(--load-mod-mark);
   background: var(--load-mod-field);
 }
 .segmented__item[data-on='true'][data-load='high'] {
-  color: #ff8a63;
+  color: var(--load-high-mark);
   background: var(--load-high-field);
 }
 

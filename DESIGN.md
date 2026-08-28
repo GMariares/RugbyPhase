@@ -9,6 +9,7 @@ colors:
   ink: "#e6ece9"
   ink-2: "#9fb0aa"
   ink-3: "#7b8d87"
+  ink-note: "#bccac5"
   rule: "rgba(128, 162, 152, 0.24)"
   rule-strong: "rgba(128, 162, 152, 0.42)"
   grid-minor: "rgba(128, 162, 152, 0.13)"
@@ -26,6 +27,7 @@ colors:
   signal-dim: "rgba(79, 214, 193, 0.24)"
   signal-field: "rgba(79, 214, 193, 0.1)"
   alert: "#ff6b4a"
+  on-signal: "#05110e"
   paper: "#f1efe7"
   paper-raised: "#f7f6f1"
   paper-ink: "#121c1a"
@@ -178,7 +180,7 @@ The system deliberately ships in **two materials**. The instrument ground is the
 A rationed instrument palette: a graphite-to-bone value range for structure, one data ramp, one live accent, one alarm — plus a warm paper set for the printed material.
 
 ### Primary
-- **Instrument Teal** (`{colors.signal}`): the live channel. Focus rings, the caret and accent-color, the active drop indicator, the resize handle, the snap rule, the affirmative button fill, a selected tag, the accented half of the wordmark, the added-drill state. It marks *what is in hand right now* and nothing else.
+- **Instrument Teal** (`{colors.signal}`): the live channel. Focus rings, the caret and accent-color, the active drop indicator, the resize handle, the affirmative button fill, a selected tag, the accented half of the wordmark, the added-drill state. It marks *what is in hand right now* and nothing else. The snap rule is deliberately **not** teal: it lands on the selection ring, and a mark the same hue as the border beneath it reads as a thicker border rather than an event.
 - **Signal Dim / Signal Field**: the teal at rest — a selection ring's outer halo, an armed button's border, the tinted background of a selected tag or an added drill. Both exist so teal can indicate without shouting.
 
 ### Secondary
@@ -198,6 +200,8 @@ The load ramp. This is a **data scale**, not a decorative palette, and it is the
 - **Panel / Panel Hi** (`{colors.panel}` / `{colors.panel-hi}`): the library drawer and its hovered rows — the deepest-nested surface.
 - **Bone Ink** (`{colors.ink}`): primary text and figures.
 - **Muted Bone** (`{colors.ink-2}`): secondary text, resting button labels, lede paragraphs.
+- **Note Bone** (`{colors.ink-note}`): the one secondary ink that sits on a hatched load field rather than on the ground. A block's note needs more weight than `ink-2` to stay legible through the hatch behind it.
+- **Ink on Signal** (`{colors.on-signal}`): the single near-black used on a filled teal surface — the skip link and a hovered affirmative button. One value, never two near-identical ones.
 - **Dim Bone** (`{colors.ink-3}`): stencil labels, meta figures, hints, placeholders, resting icon cues.
 - **Hairline Rule / Strong Rule** (`{colors.rule}` / `{colors.rule-strong}`): every separator in the product, plus the scrollbar thumb. Strong is reserved for structural edges — a zone's top edge, a block's top edge, a major tick.
 - **Grid Minor / Grid Major** (`{colors.grid-minor}` / `{colors.grid-major}`): the 5-minute and 15-minute ruling of the graph ground.
@@ -275,7 +279,7 @@ Shadows appear in exactly three places, all of them functional and all of them i
 
 Blocks also carry a dark under-edge (`border-bottom: 1px solid rgba(0,0,0,0.45)`) — a printed-plot seam that separates stacked blocks of the same load without adding a colour.
 
-**Motion** is short and functional: 140ms `cubic-bezier(0.16, 1, 0.3, 1)` (`--ease-out`) for every colour, border and opacity transition. Two named animations exist, both signals rather than flourishes: `snapRule` (620ms) draws a teal rule along the edge a duration just landed on, then clears; `rearm` (460ms) re-settles the running-total readout when it changes. All motion is disabled under `prefers-reduced-motion`.
+**Motion** is short and functional: 140ms `cubic-bezier(0.16, 1, 0.3, 1)` (`--ease-out`) for every colour, border and opacity transition. Two named animations exist, both signals rather than flourishes, and they are two ends of one event — a duration landing on a five-minute tick: `snapRule` (620ms) draws a 3px bone rule along the edge the block just landed on, then clears; `rearm` (460ms) re-settles the running-total readout that changed with it. All motion is disabled under `prefers-reduced-motion`.
 
 ### Named Rules
 

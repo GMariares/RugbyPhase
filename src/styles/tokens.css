@@ -18,6 +18,8 @@
   --ink: #e6ece9;
   --ink-2: #9fb0aa;
   --ink-3: #7b8d87;
+  /* Secondary text that sits on a hatched load field, not on the ground. */
+  --ink-note: #bccac5;
 
   /* ---- Load ramp. Data only. Never decoration, never state. ---- */
   --load-low: #3a76b8;
@@ -26,6 +28,10 @@
   --load-low-field: rgba(58, 118, 184, 0.17);
   --load-mod-field: rgba(217, 164, 40, 0.15);
   --load-high-field: rgba(227, 86, 43, 0.15);
+  /* The ramp lifted for legible small text on the graphite ground. */
+  --load-low-mark: #7fb2e6;
+  --load-mod-mark: #e8bf5e;
+  --load-high-mark: #ff8a63;
 
   /* ---- Signal. Live, focused, in-hand. Reserved; never carries data. ---- */
   --signal: #4fd6c1;
@@ -33,6 +39,8 @@
   --signal-field: rgba(79, 214, 193, 0.1);
 
   --alert: #ff6b4a;
+  /* The one ink that sits on a filled signal surface. */
+  --on-signal: #05110e;
 
   /* ---- Printout ground: the sheet taken to the pitch ---- */
   --paper: #f1efe7;
