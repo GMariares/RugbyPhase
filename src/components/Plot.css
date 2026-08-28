@@ -323,19 +323,20 @@
 .block__side > .load-chip {
   flex: 0 0 auto;
 }
+/* Hidden controls must not reserve width: an opacity-0 control still takes
+   its place in the row and was stealing the drill name's space on every
+   block. Focusing a block selects it, which is what puts these in the tab
+   order, so display:none costs no keyboard access. */
 .block__controls {
-  display: flex;
+  display: none;
+  flex: 0 0 auto;
   align-items: center;
   gap: 1px;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 140ms var(--ease-out);
+  margin-left: var(--s-3);
 }
 .block:hover .block__controls,
-.block[data-selected='true'] .block__controls,
-.block__controls:focus-within {
-  opacity: 1;
-  pointer-events: auto;
+.block[data-selected='true'] .block__controls {
+  display: flex;
 }
 .block__controls .btn {
   height: 24px;
@@ -434,6 +435,16 @@
   .block__controls .btn {
     width: 32px;
     height: 28px;
+  }
+  .block[data-selected='true'] {
+    flex-wrap: wrap;
+    align-content: flex-start;
+  }
+  .block[data-selected='true']:not([data-size='tight']) .block__controls {
+    flex: 0 0 100%;
+    justify-content: flex-end;
+    margin-left: 0;
+    margin-top: 2px;
   }
   .block[data-size='tight'] .block__controls .btn {
     height: 22px;

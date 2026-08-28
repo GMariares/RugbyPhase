@@ -8,6 +8,9 @@ mkdirSync(OUT, { recursive: true });
 const DESKTOP = { width: 1440, height: 900 };
 const MOBILE = { width: 390, height: 844 };
 
+/* The app is a fixed shell whose lists scroll internally, so a fullPage
+   capture of it paints a large blank band below the scroller. Only the pitch
+   sheet is a document-flow page, so only it is captured full page. */
 async function settle(page) {
   await page.evaluate(() => document.fonts.ready);
   await page.waitForTimeout(260);
@@ -36,7 +39,7 @@ const browser = await chromium.launch({
 /* ---- desktop ---- */
 await run('desktop', DESKTOP, async (page) => {
   await settle(page);
-  await page.screenshot({ path: `${OUT}/desktop-index.png`, fullPage: true });
+  await page.screenshot({ path: `${OUT}/desktop-index.png` });
 
   await page.locator('.row__hit').first().click();
   await page.waitForSelector('.block');
@@ -52,7 +55,21 @@ await run('desktop', DESKTOP, async (page) => {
 
   await page.goto(`${BASE}/drills`, { waitUntil: 'networkidle' });
   await settle(page);
-  await page.screenshot({ path: `${OUT}/desktop-drills.png`, fullPage: true });
+  await page.screenshot({ path: `${OUT}/desktop-drills.png` });
+});
+
+/* ---- the snap, caught mid-flight: a still cannot show motion, so this
+     frame is taken while both halves of the moment are running ---- */
+await run('motion', DESKTOP, async (page) => {
+  await page.locator('.row__hit').first().click();
+  await page.waitForSelector('.block');
+  await settle(page);
+  const block = page.locator('.block').nth(3);
+  await block.click();
+  await settle(page);
+  await block.getByTitle('5 minutes longer').click();
+  await page.waitForTimeout(150);
+  await page.screenshot({ path: `${OUT}/desktop-motion.png`, animations: 'allow' });
 });
 
 /* ---- desktop: the pitch sheet ---- */
@@ -70,13 +87,13 @@ await run('empty', DESKTOP, async (page) => {
   await page.evaluate(() => localStorage.clear());
   await page.goto(`${BASE}/`, { waitUntil: 'networkidle' });
   await settle(page);
-  await page.screenshot({ path: `${OUT}/desktop-empty.png`, fullPage: true });
+  await page.screenshot({ path: `${OUT}/desktop-empty.png` });
 });
 
 /* ---- mobile ---- */
 await run('mobile', MOBILE, async (page) => {
   await settle(page);
-  await page.screenshot({ path: `${OUT}/mobile-index.png`, fullPage: true });
+  await page.screenshot({ path: `${OUT}/mobile-index.png` });
 
   await page.locator('.row__hit').first().click();
   await page.waitForSelector('.block');
@@ -91,13 +108,13 @@ await run('mobile', MOBILE, async (page) => {
 
   await page.goto(`${BASE}/drills`, { waitUntil: 'networkidle' });
   await settle(page);
-  await page.screenshot({ path: `${OUT}/mobile-drills.png`, fullPage: true });
+  await page.screenshot({ path: `${OUT}/mobile-drills.png` });
 
   await page.goto(`${BASE}/`, { waitUntil: 'networkidle' });
   await page.evaluate(() => localStorage.clear());
   await page.reload({ waitUntil: 'networkidle' });
   await settle(page);
-  await page.screenshot({ path: `${OUT}/mobile-empty.png`, fullPage: true });
+  await page.screenshot({ path: `${OUT}/mobile-empty.png` });
 });
 
 await browser.close();

@@ -157,24 +157,24 @@
     padding: var(--s-4);
   }
   .drillRow__main {
-    flex: 1 1 100%;
+    flex: 1 1 calc(100% - 44px);
     order: 1;
   }
   .drillRow .stepper {
-    order: 2;
-  }
-  .drillRow .segmented {
     order: 3;
   }
-  .drillRow__tags {
+  .drillRow .segmented {
     order: 4;
+  }
+  .drillRow__tags {
+    order: 5;
     flex: 1 1 120px;
     min-width: 0;
   }
   .drillRow__delete {
-    order: 5;
+    order: 2;
     opacity: 1;
-    margin-left: auto;
+    align-self: start;
   }
   .drills__new {
     flex-wrap: wrap;

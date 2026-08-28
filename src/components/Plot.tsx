@@ -404,7 +404,9 @@ export function Plot({
                         Activate to change.
                       </span>
                     </button>
-                    <div className="block__controls">
+                  </div>
+
+                  <div className="block__controls">
                       <button
                         type="button"
                         className="btn btn--icon btn--bare"
@@ -436,8 +438,7 @@ export function Plot({
                       >
                         <Icon name="trash" size={13} />
                         <span className="vh">Remove {block.name} from the session</span>
-                      </button>
-                    </div>
+                    </button>
                   </div>
 
                   {snap?.id === block.id && (
