@@ -1,0 +1,419 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-08-28T00:00:00Z",
+  "title": "Design System: RugbyPhase",
+  "extensions": {
+    "colorMeta": {
+      "ground": {
+        "role": "neutral",
+        "displayName": "Graphite Ground",
+        "canonical": "#0a0d0c",
+        "tonalRamp": ["#050707", "#0a0d0c", "#0f1413", "#131a18", "#18201e", "#2b3634", "#4c5b57", "#7b8d87"]
+      },
+      "ground-raised": {
+        "role": "neutral",
+        "displayName": "Raised Graphite",
+        "canonical": "#0f1413",
+        "tonalRamp": ["#070a09", "#0f1413", "#161d1b", "#1d2624", "#26312e", "#3a4844", "#5d6d68", "#8b9c96"]
+      },
+      "panel": {
+        "role": "neutral",
+        "displayName": "Panel",
+        "canonical": "#131a18",
+        "tonalRamp": ["#090d0c", "#131a18", "#18201e", "#1f2926", "#293431", "#3f4d49", "#63736e", "#8fa09a"]
+      },
+      "panel-hi": {
+        "role": "neutral",
+        "displayName": "Panel Raised",
+        "canonical": "#18201e",
+        "tonalRamp": ["#0b100f", "#18201e", "#1e2724", "#25302c", "#2f3b37", "#45534f", "#697974", "#95a6a0"]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Bone Ink",
+        "canonical": "#e6ece9",
+        "tonalRamp": ["#1b201f", "#2f3735", "#46514e", "#5f6d69", "#7b8d87", "#9fb0aa", "#c4d0cb", "#e6ece9"]
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Muted Bone",
+        "canonical": "#9fb0aa",
+        "tonalRamp": ["#161a19", "#28302e", "#3c4744", "#52605c", "#6b7c77", "#869792", "#9fb0aa", "#cbd6d2"]
+      },
+      "ink-3": {
+        "role": "neutral",
+        "displayName": "Dim Bone",
+        "canonical": "#7b8d87",
+        "tonalRamp": ["#131717", "#222a28", "#33403c", "#465552", "#5c6d68", "#7b8d87", "#9aaba5", "#c3cfcb"]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Hairline Rule",
+        "canonical": "rgba(128, 162, 152, 0.24)",
+        "tonalRamp": ["rgba(128,162,152,0.06)", "rgba(128,162,152,0.13)", "rgba(128,162,152,0.24)", "rgba(128,162,152,0.42)", "rgba(128,162,152,0.6)", "rgba(128,162,152,0.75)", "rgba(128,162,152,0.88)", "#80a298"]
+      },
+      "rule-strong": {
+        "role": "neutral",
+        "displayName": "Structural Rule",
+        "canonical": "rgba(128, 162, 152, 0.42)",
+        "tonalRamp": ["rgba(128,162,152,0.1)", "rgba(128,162,152,0.2)", "rgba(128,162,152,0.32)", "rgba(128,162,152,0.42)", "rgba(128,162,152,0.58)", "rgba(128,162,152,0.72)", "rgba(128,162,152,0.86)", "#80a298"]
+      },
+      "grid-minor": {
+        "role": "neutral",
+        "displayName": "Five-Minute Ruling",
+        "canonical": "rgba(128, 162, 152, 0.13)",
+        "tonalRamp": ["rgba(128,162,152,0.04)", "rgba(128,162,152,0.08)", "rgba(128,162,152,0.13)", "rgba(128,162,152,0.2)", "rgba(128,162,152,0.3)", "rgba(128,162,152,0.45)", "rgba(128,162,152,0.65)", "#80a298"]
+      },
+      "grid-major": {
+        "role": "neutral",
+        "displayName": "Fifteen-Minute Ruling",
+        "canonical": "rgba(128, 162, 152, 0.3)",
+        "tonalRamp": ["rgba(128,162,152,0.06)", "rgba(128,162,152,0.13)", "rgba(128,162,152,0.2)", "rgba(128,162,152,0.3)", "rgba(128,162,152,0.42)", "rgba(128,162,152,0.6)", "rgba(128,162,152,0.8)", "#80a298"]
+      },
+      "load-low": {
+        "role": "secondary",
+        "displayName": "Cold Blue (Low Load)",
+        "canonical": "#3a76b8",
+        "tonalRamp": ["#0a1626", "#12294a", "#1b3d6e", "#254f8f", "#3a76b8", "#5f95cd", "#8fb8e0", "#c6dcf1"]
+      },
+      "load-mod": {
+        "role": "secondary",
+        "displayName": "Field Amber (Moderate Load)",
+        "canonical": "#d9a428",
+        "tonalRamp": ["#241a04", "#43310a", "#654a0f", "#8a6514", "#b0811b", "#d9a428", "#e8bf5e", "#f4dda2"]
+      },
+      "load-high": {
+        "role": "secondary",
+        "displayName": "Hot Orange (High Load)",
+        "canonical": "#e3562b",
+        "tonalRamp": ["#280d05", "#48180a", "#6b2510", "#903316", "#b8421d", "#e3562b", "#ff8a63", "#ffc0ab"]
+      },
+      "load-low-mark": {
+        "role": "secondary",
+        "displayName": "Cold Blue Mark",
+        "canonical": "#7fb2e6",
+        "tonalRamp": ["#0d1a26", "#153048", "#1f4870", "#2c6299", "#4a86c2", "#7fb2e6", "#a9cbef", "#d5e5f7"]
+      },
+      "load-mod-mark": {
+        "role": "secondary",
+        "displayName": "Field Amber Mark",
+        "canonical": "#e8bf5e",
+        "tonalRamp": ["#261e08", "#453711", "#66511a", "#8a6f24", "#b3922f", "#d6ae45", "#e8bf5e", "#f5e0a7"]
+      },
+      "load-high-mark": {
+        "role": "secondary",
+        "displayName": "Hot Orange Mark",
+        "canonical": "#ff8a63",
+        "tonalRamp": ["#2b1009", "#4d1d10", "#722c19", "#993c22", "#c2542f", "#e56d44", "#ff8a63", "#ffc2ab"]
+      },
+      "signal": {
+        "role": "primary",
+        "displayName": "Instrument Teal",
+        "canonical": "#4fd6c1",
+        "tonalRamp": ["#06211d", "#0a3a33", "#0f554b", "#147266", "#1c9182", "#2fb5a2", "#4fd6c1", "#a5ece0"]
+      },
+      "signal-dim": {
+        "role": "primary",
+        "displayName": "Teal Halo",
+        "canonical": "rgba(79, 214, 193, 0.24)",
+        "tonalRamp": ["rgba(79,214,193,0.06)", "rgba(79,214,193,0.1)", "rgba(79,214,193,0.16)", "rgba(79,214,193,0.24)", "rgba(79,214,193,0.4)", "rgba(79,214,193,0.6)", "rgba(79,214,193,0.8)", "#4fd6c1"]
+      },
+      "signal-field": {
+        "role": "primary",
+        "displayName": "Teal Field",
+        "canonical": "rgba(79, 214, 193, 0.1)",
+        "tonalRamp": ["rgba(79,214,193,0.04)", "rgba(79,214,193,0.1)", "rgba(79,214,193,0.16)", "rgba(79,214,193,0.24)", "rgba(79,214,193,0.4)", "rgba(79,214,193,0.6)", "rgba(79,214,193,0.8)", "#4fd6c1"]
+      },
+      "alert": {
+        "role": "tertiary",
+        "displayName": "Alert Orange-Red",
+        "canonical": "#ff6b4a",
+        "tonalRamp": ["#2b0d06", "#4d180c", "#712512", "#993319", "#c24522", "#e5563a", "#ff6b4a", "#ffb39f"]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Bone Paper",
+        "canonical": "#f1efe7",
+        "tonalRamp": ["#22211d", "#3b3a33", "#57554b", "#767366", "#9a9789", "#c0bdaf", "#e0ddd2", "#f1efe7"]
+      },
+      "paper-raised": {
+        "role": "neutral",
+        "displayName": "Raised Paper",
+        "canonical": "#f7f6f1",
+        "tonalRamp": ["#24231f", "#3e3d37", "#5a584f", "#79776c", "#9d9b8f", "#c3c1b6", "#e4e2da", "#f7f6f1"]
+      },
+      "paper-ink": {
+        "role": "neutral",
+        "displayName": "Paper Ink",
+        "canonical": "#121c1a",
+        "tonalRamp": ["#070c0b", "#121c1a", "#1d2c29", "#2b403c", "#3e5953", "#587873", "#7e9a94", "#b3c7c2"]
+      },
+      "paper-ink-2": {
+        "role": "neutral",
+        "displayName": "Paper Ink Secondary",
+        "canonical": "#4c5b56",
+        "tonalRamp": ["#0f1413", "#1c2523", "#2c3835", "#3d4c48", "#4c5b56", "#6b7b76", "#93a29d", "#c2cdc9"]
+      },
+      "paper-rule": {
+        "role": "neutral",
+        "displayName": "Paper Rule",
+        "canonical": "rgba(18, 28, 26, 0.16)",
+        "tonalRamp": ["rgba(18,28,26,0.04)", "rgba(18,28,26,0.08)", "rgba(18,28,26,0.16)", "rgba(18,28,26,0.24)", "rgba(18,28,26,0.34)", "rgba(18,28,26,0.5)", "rgba(18,28,26,0.7)", "#121c1a"]
+      },
+      "paper-rule-strong": {
+        "role": "neutral",
+        "displayName": "Paper Structural Rule",
+        "canonical": "rgba(18, 28, 26, 0.34)",
+        "tonalRamp": ["rgba(18,28,26,0.06)", "rgba(18,28,26,0.14)", "rgba(18,28,26,0.24)", "rgba(18,28,26,0.34)", "rgba(18,28,26,0.48)", "rgba(18,28,26,0.64)", "rgba(18,28,26,0.82)", "#121c1a"]
+      },
+      "paper-load-low": {
+        "role": "secondary",
+        "displayName": "Daylight Blue (Low Load)",
+        "canonical": "#2c5f96",
+        "tonalRamp": ["#08131f", "#0f2338", "#173654", "#204a73", "#2c5f96", "#4d84bd", "#83abd6", "#c0d5ea"]
+      },
+      "paper-load-mod": {
+        "role": "secondary",
+        "displayName": "Daylight Ochre (Moderate Load)",
+        "canonical": "#9a7005",
+        "tonalRamp": ["#1c1401", "#332404", "#4d3705", "#6a4c05", "#9a7005", "#c39220", "#dcb453", "#eed99e"]
+      },
+      "paper-load-high": {
+        "role": "secondary",
+        "displayName": "Daylight Rust (High Load)",
+        "canonical": "#bd3f16",
+        "tonalRamp": ["#210a04", "#3c1207", "#5a1c0a", "#7c280e", "#9e3212", "#bd3f16", "#e0703f", "#f2b39a"]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "First-run and empty-state titles, and the pitch sheet's session title. Balanced wrapping, capped near 22ch."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "The session-name input in the builder rail, the running-total readout, and the sheet's clock column and row names."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Block names, drill names, session-index rows. The workhorse of every list and every block."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Sentences and ledes, set in the reading face at sentence case. 62ch maximum measure."
+      },
+      "label": {
+        "displayName": "Stencil Label",
+        "purpose": "Zone names, field labels, section headings, the wordmark. Barlow Condensed uppercase, never a sentence and never an editorial kicker."
+      },
+      "figure": {
+        "displayName": "Instrument Figure",
+        "purpose": "Every number a coach could act on: durations, clock times, totals, axis ticks, dates. Martian Mono with tabular figures."
+      }
+    },
+    "shadows": [
+      {
+        "name": "selection-ring",
+        "value": "inset 0 0 0 1px var(--signal), inset 0 0 0 3px rgba(10, 13, 12, 0.9), inset 0 0 0 4px var(--signal-dim)",
+        "purpose": "A selected block in the plot. Drawn inset so the block's height — its duration — is not altered."
+      },
+      {
+        "name": "focus-ring-block",
+        "value": "inset 0 0 0 2px var(--signal), 0 0 0 1px var(--ground)",
+        "purpose": "A keyboard-focused block. Elsewhere focus is outline: 2px solid var(--signal) at 2px offset."
+      },
+      {
+        "name": "drag-lift",
+        "value": "0 10px 24px rgba(0, 0, 0, 0.55), inset 0 0 0 1px var(--signal)",
+        "purpose": "The ghost of a block while it is being dragged. The only outset shadow in the system, and only while dragging."
+      },
+      {
+        "name": "block-seam",
+        "value": "border-bottom: 1px solid rgba(0, 0, 0, 0.45)",
+        "purpose": "A printed-plot under-edge that separates stacked blocks of the same load without adding a colour."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "The only easing curve. Every colour, border and opacity transition runs at 140ms on this curve."
+      },
+      {
+        "name": "state-duration",
+        "value": "140ms",
+        "purpose": "Standard state transition: hover, focus, tool reveal, row background."
+      },
+      {
+        "name": "snap-rule",
+        "value": "620ms cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "A teal rule draws left-to-right along the edge a duration just landed on, then clears."
+      },
+      {
+        "name": "rearm",
+        "value": "460ms cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "The running-total readout re-settles when the session total changes."
+      }
+    ],
+    "breakpoints": [
+      { "name": "plot-geometry", "value": "900px" },
+      { "name": "table-reflow", "value": "1080px" },
+      { "name": "first-run-stack", "value": "980px" },
+      { "name": "index-row-stack", "value": "820px" },
+      { "name": "sheet-row-stack", "value": "640px" }
+    ],
+    "geometry": [
+      { "name": "px-per-min", "value": "7 (5.4 below 900px)", "purpose": "One minute is a real distance. Every vertical dimension in the plot derives from it, and the graph ruling is computed from it (x5 minor, x15 major)." },
+      { "name": "axis-w", "value": "76px (54px below 900px)", "purpose": "Width of the calibrated minute axis." },
+      { "name": "rail-h", "value": "60px", "purpose": "Minimum height of a top rail." },
+      { "name": "hatch-gap", "value": "11px low / 6.5px moderate / 4px high", "purpose": "The density leg of the load encoding, so a load value survives greyscale and monochrome print." },
+      { "name": "duration-step", "value": "5 min step, 5 min minimum, 90 min maximum", "purpose": "Every block duration snaps to this scale, so the plot's geometry stays on the grid." }
+    ]
+  },
+  "components": [
+    {
+      "name": "Button",
+      "kind": "button",
+      "refersTo": "button",
+      "description": "The default control: a square hairline box that firms up on hover. Used for every non-affirmative action.",
+      "html": "<button class=\"ds-btn\">Add zone</button>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; gap: 4px; height: 30px; padding: 0 12px; border: 1px solid var(--rule, rgba(128,162,152,0.24)); background: transparent; color: var(--ink-2, #9fb0aa); font-family: var(--font-ui, 'Archivo Variable', ui-sans-serif, system-ui, sans-serif); font-size: 12px; font-weight: 500; letter-spacing: 0.02em; white-space: nowrap; cursor: pointer; transition: color 140ms cubic-bezier(0.16,1,0.3,1), border-color 140ms cubic-bezier(0.16,1,0.3,1), background-color 140ms cubic-bezier(0.16,1,0.3,1); } .ds-btn:hover { color: var(--ink, #e6ece9); border-color: var(--rule-strong, rgba(128,162,152,0.42)); background: var(--panel-hi, #18201e); } .ds-btn:focus-visible { outline: 2px solid var(--signal, #4fd6c1); outline-offset: 2px; } .ds-btn:disabled { opacity: 0.4; cursor: not-allowed; }"
+    },
+    {
+      "name": "Signal Button",
+      "kind": "button",
+      "refersTo": "button-signal",
+      "description": "The one affirmative action per region. Teal at rest, solid teal with near-black ink on hover.",
+      "html": "<button class=\"ds-btn-signal\">New session</button>",
+      "css": ".ds-btn-signal { display: inline-flex; align-items: center; gap: 4px; height: 30px; padding: 0 12px; border: 1px solid var(--signal-dim, rgba(79,214,193,0.24)); background: var(--signal-field, rgba(79,214,193,0.1)); color: var(--signal, #4fd6c1); font-family: var(--font-ui, 'Archivo Variable', ui-sans-serif, system-ui, sans-serif); font-size: 12px; font-weight: 500; letter-spacing: 0.02em; cursor: pointer; transition: color 140ms cubic-bezier(0.16,1,0.3,1), border-color 140ms cubic-bezier(0.16,1,0.3,1), background-color 140ms cubic-bezier(0.16,1,0.3,1); } .ds-btn-signal:hover { color: #06110f; background: var(--signal, #4fd6c1); border-color: var(--signal, #4fd6c1); } .ds-btn-signal:focus-visible { outline: 2px solid var(--signal, #4fd6c1); outline-offset: 2px; }"
+    },
+    {
+      "name": "Icon Button",
+      "kind": "button",
+      "refersTo": "button-icon",
+      "description": "A 30px square holding one drawn 24-grid icon at 1.7 stroke. No glyphs, no icon fonts.",
+      "html": "<button class=\"ds-btn-icon\" aria-label=\"Duplicate\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9 9h10v10H9zM5 15V5h10\"/></svg></button>",
+      "css": ".ds-btn-icon { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; padding: 0; border: 1px solid var(--rule, rgba(128,162,152,0.24)); background: transparent; color: var(--ink-2, #9fb0aa); cursor: pointer; transition: color 140ms cubic-bezier(0.16,1,0.3,1), border-color 140ms cubic-bezier(0.16,1,0.3,1), background-color 140ms cubic-bezier(0.16,1,0.3,1); } .ds-btn-icon:hover { color: var(--ink, #e6ece9); border-color: var(--rule-strong, rgba(128,162,152,0.42)); background: var(--panel-hi, #18201e); } .ds-btn-icon:focus-visible { outline: 2px solid var(--signal, #4fd6c1); outline-offset: 2px; }"
+    },
+    {
+      "name": "Underline Field",
+      "kind": "input",
+      "refersTo": "field",
+      "description": "The default input: no box, one bottom hairline that turns teal on focus. The underline is the focus indicator.",
+      "html": "<input class=\"ds-field\" type=\"text\" placeholder=\"Session name\" />",
+      "css": ".ds-field { width: 100%; padding: 4px 0; border: none; border-bottom: 1px solid var(--rule, rgba(128,162,152,0.24)); background: transparent; color: var(--ink, #e6ece9); font-family: var(--font-ui, 'Archivo Variable', ui-sans-serif, system-ui, sans-serif); font-size: 15px; transition: border-color 140ms cubic-bezier(0.16,1,0.3,1); } .ds-field:hover { border-bottom-color: var(--rule-strong, rgba(128,162,152,0.42)); } .ds-field:focus { outline: none; border-bottom-color: var(--signal, #4fd6c1); } .ds-field::placeholder { color: var(--ink-3, #7b8d87); }"
+    },
+    {
+      "name": "Boxed Field",
+      "kind": "input",
+      "refersTo": "field-boxed",
+      "description": "For search and standalone entry: a square hairline box one tonal step up, teal-bordered on focus.",
+      "html": "<input class=\"ds-field-boxed\" type=\"search\" placeholder=\"Search drills\" />",
+      "css": ".ds-field-boxed { width: 100%; padding: 8px 12px; border: 1px solid var(--rule, rgba(128,162,152,0.24)); background: var(--ground-raised, #0f1413); color: var(--ink, #e6ece9); font-family: var(--font-ui, 'Archivo Variable', ui-sans-serif, system-ui, sans-serif); font-size: 15px; transition: border-color 140ms cubic-bezier(0.16,1,0.3,1); } .ds-field-boxed:hover { border-color: var(--rule-strong, rgba(128,162,152,0.42)); } .ds-field-boxed:focus { outline: none; border-color: var(--signal, #4fd6c1); } .ds-field-boxed::placeholder { color: var(--ink-3, #7b8d87); }"
+    },
+    {
+      "name": "Stencil Label",
+      "kind": "custom",
+      "refersTo": "label",
+      "description": "The zone/field label device: Barlow Condensed, uppercase, wide-tracked, dim bone. Never a sentence.",
+      "html": "<span class=\"ds-label\">Warm-up</span>",
+      "css": ".ds-label { display: block; font-family: var(--font-stencil, 'Barlow Condensed', 'Archivo Variable', ui-sans-serif, sans-serif); font-weight: 600; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-3, #7b8d87); }"
+    },
+    {
+      "name": "Load Chip",
+      "kind": "chip",
+      "refersTo": "load-chip",
+      "description": "The text leg of the load encoding. Martian Mono, uppercase, 1px border in currentColor, coloured by the mark tint. Ships alongside the hatch, never instead of it.",
+      "html": "<span class=\"ds-load-chip\" data-load=\"high\">High</span>",
+      "css": ".ds-load-chip { display: inline-block; font-family: var(--font-data, 'Martian Mono Variable', ui-monospace, 'SFMono-Regular', monospace); font-size: 9.5px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; padding: 2px 5px; border: 1px solid currentColor; white-space: nowrap; line-height: 1; } .ds-load-chip[data-load=\"low\"] { color: #7fb2e6; } .ds-load-chip[data-load=\"moderate\"] { color: #e8bf5e; } .ds-load-chip[data-load=\"high\"] { color: #ff8a63; }"
+    },
+    {
+      "name": "Filter Tag",
+      "kind": "chip",
+      "refersTo": "tag",
+      "description": "A library filter. Hairline box at rest; teal label, border and field when selected.",
+      "html": "<button class=\"ds-tag\">Handling</button><button class=\"ds-tag\" data-on=\"true\">Defence</button>",
+      "css": ".ds-tag { padding: 3px 8px; border: 1px solid var(--rule, rgba(128,162,152,0.24)); background: transparent; color: var(--ink-3, #7b8d87); font-family: var(--font-ui, 'Archivo Variable', ui-sans-serif, system-ui, sans-serif); font-size: 11px; letter-spacing: 0.02em; cursor: pointer; transition: color 140ms cubic-bezier(0.16,1,0.3,1), border-color 140ms cubic-bezier(0.16,1,0.3,1); } .ds-tag:hover { color: var(--ink, #e6ece9); border-color: var(--rule-strong, rgba(128,162,152,0.42)); } .ds-tag[data-on=\"true\"] { color: var(--signal, #4fd6c1); border-color: var(--signal-dim, rgba(79,214,193,0.24)); background: var(--signal-field, rgba(79,214,193,0.1)); } .ds-tag:focus-visible { outline: 2px solid var(--signal, #4fd6c1); outline-offset: 2px; }"
+    },
+    {
+      "name": "Plot Block",
+      "kind": "custom",
+      "refersTo": "block",
+      "description": "The signature component. A hatched region whose HEIGHT IS ITS DURATION (minutes x --px-per-min). Hue, hatch gap and chip encode load three ways. Selection is drawn inset so the height never changes.",
+      "html": "<div class=\"ds-block\" data-load=\"moderate\" style=\"height: 140px;\" tabindex=\"0\"><span class=\"ds-block-grip\" aria-hidden=\"true\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M9 7h.01M15 7h.01M9 12h.01M15 12h.01M9 17h.01M15 17h.01\"/></svg></span><span class=\"ds-block-body\"><span class=\"ds-block-name\">Ruck contest — 3 v 2</span><span class=\"ds-block-note\">Two channels, live cleanout, coach calls the seal.</span></span><span class=\"ds-block-side\"><span class=\"ds-block-mins\">20m</span><span class=\"ds-load-chip\" data-load=\"moderate\">Mod</span></span></div>",
+      "css": ".ds-block { position: relative; display: flex; align-items: flex-start; gap: 4px; padding: 5px 8px 5px 0; border-top: 1px solid var(--rule-strong, rgba(128,162,152,0.42)); border-bottom: 1px solid rgba(0,0,0,0.45); overflow: hidden; background-color: var(--load-mod-field, rgba(217,164,40,0.15)); background-image: repeating-linear-gradient(45deg, color-mix(in srgb, var(--load-mod, #d9a428) 55%, transparent) 0 1px, transparent 1px 6.5px); transition: box-shadow 140ms cubic-bezier(0.16,1,0.3,1); } .ds-block[data-load=\"low\"] { background-color: var(--load-low-field, rgba(58,118,184,0.17)); background-image: repeating-linear-gradient(45deg, color-mix(in srgb, var(--load-low, #3a76b8) 62%, transparent) 0 1px, transparent 1px 11px); } .ds-block[data-load=\"high\"] { background-color: var(--load-high-field, rgba(227,86,43,0.15)); background-image: repeating-linear-gradient(45deg, color-mix(in srgb, var(--load-high, #e3562b) 55%, transparent) 0 1px, transparent 1px 4px); } .ds-block:hover { box-shadow: inset 0 0 0 1px var(--signal-dim, rgba(79,214,193,0.24)); } .ds-block:focus-visible { outline: none; box-shadow: inset 0 0 0 2px var(--signal, #4fd6c1), 0 0 0 1px var(--ground, #0a0d0c); } .ds-block[data-selected=\"true\"] { box-shadow: inset 0 0 0 1px var(--signal, #4fd6c1), inset 0 0 0 3px rgba(10,13,12,0.9), inset 0 0 0 4px var(--signal-dim, rgba(79,214,193,0.24)); } .ds-block-grip { flex: 0 0 auto; align-self: stretch; width: 20px; display: flex; align-items: center; justify-content: center; color: var(--ink-3, #7b8d87); cursor: grab; border-right: 1px solid rgba(0,0,0,0.28); } .ds-block-grip:hover { color: var(--signal, #4fd6c1); background: rgba(0,0,0,0.22); } .ds-block-body { flex: 1 1 auto; min-width: 0; padding-top: 1px; display: flex; flex-direction: column; } .ds-block-name { font-family: var(--font-ui, 'Archivo Variable', ui-sans-serif, system-ui, sans-serif); font-size: 13.5px; font-weight: 500; line-height: 1.25; color: var(--ink, #e6ece9); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .ds-block-note { margin-top: 2px; font-family: var(--font-ui, 'Archivo Variable', ui-sans-serif, system-ui, sans-serif); font-size: 11.5px; line-height: 1.35; color: #bccac5; } .ds-block-side { flex: 0 0 auto; display: flex; align-items: center; gap: 8px; } .ds-block-mins { font-family: var(--font-data, 'Martian Mono Variable', ui-monospace, monospace); font-variant-numeric: tabular-nums; letter-spacing: -0.02em; font-size: 12px; font-weight: 600; color: var(--ink, #e6ece9); }"
+    },
+    {
+      "name": "Minute Axis",
+      "kind": "custom",
+      "refersTo": "rail",
+      "description": "The calibrated left axis. Ticks are positioned at minute x --px-per-min; 7px minor, 13px major in strong rule, labels in Martian Mono.",
+      "html": "<div class=\"ds-axis\" style=\"height: 220px;\"><span class=\"ds-axis-tick\" data-major=\"true\" style=\"top: 0px;\"><span class=\"ds-axis-label\">0:00</span></span><span class=\"ds-axis-tick\" style=\"top: 35px;\"></span><span class=\"ds-axis-tick\" style=\"top: 70px;\"></span><span class=\"ds-axis-tick\" data-major=\"true\" style=\"top: 105px;\"><span class=\"ds-axis-label\">0:15</span></span><span class=\"ds-axis-tick\" style=\"top: 140px;\"></span><span class=\"ds-axis-tick\" style=\"top: 175px;\"></span><span class=\"ds-axis-tick\" data-major=\"true\" style=\"top: 210px;\"><span class=\"ds-axis-label\">0:30</span></span></div>",
+      "css": ".ds-axis { position: relative; width: 76px; border-right: 1px solid var(--rule, rgba(128,162,152,0.24)); background: var(--ground-raised, #0f1413); } .ds-axis-tick { position: absolute; right: 0; width: 7px; height: 1px; background: var(--grid-major, rgba(128,162,152,0.3)); } .ds-axis-tick[data-major=\"true\"] { width: 13px; background: var(--rule-strong, rgba(128,162,152,0.42)); } .ds-axis-label { position: absolute; right: 17px; top: -0.62em; font-family: var(--font-data, 'Martian Mono Variable', ui-monospace, monospace); font-variant-numeric: tabular-nums; letter-spacing: -0.02em; font-size: 10.5px; color: var(--ink-3, #7b8d87); white-space: nowrap; }"
+    },
+    {
+      "name": "Load Key",
+      "kind": "custom",
+      "refersTo": "load-chip",
+      "description": "The legend for the load ramp: three hatched swatches with Martian Mono labels. Proves the encoding is readable before a coach reads a block.",
+      "html": "<div class=\"ds-load-key\"><span class=\"ds-load-key-item\"><span class=\"ds-load-key-swatch\" data-load=\"low\"></span><span class=\"ds-load-key-label\">Low</span></span><span class=\"ds-load-key-item\"><span class=\"ds-load-key-swatch\" data-load=\"moderate\"></span><span class=\"ds-load-key-label\">Mod</span></span><span class=\"ds-load-key-item\"><span class=\"ds-load-key-swatch\" data-load=\"high\"></span><span class=\"ds-load-key-label\">High</span></span></div>",
+      "css": ".ds-load-key { display: flex; align-items: center; gap: 12px; } .ds-load-key-item { display: flex; align-items: center; gap: 4px; } .ds-load-key-swatch { width: 15px; height: 9px; border: 1px solid currentColor; } .ds-load-key-swatch[data-load=\"low\"] { color: var(--load-low, #3a76b8); background-color: var(--load-low-field, rgba(58,118,184,0.17)); background-image: repeating-linear-gradient(45deg, color-mix(in srgb, var(--load-low, #3a76b8) 62%, transparent) 0 1px, transparent 1px 11px); } .ds-load-key-swatch[data-load=\"moderate\"] { color: var(--load-mod, #d9a428); background-color: var(--load-mod-field, rgba(217,164,40,0.15)); background-image: repeating-linear-gradient(45deg, color-mix(in srgb, var(--load-mod, #d9a428) 55%, transparent) 0 1px, transparent 1px 6.5px); } .ds-load-key-swatch[data-load=\"high\"] { color: var(--load-high, #e3562b); background-color: var(--load-high-field, rgba(227,86,43,0.15)); background-image: repeating-linear-gradient(45deg, color-mix(in srgb, var(--load-high, #e3562b) 55%, transparent) 0 1px, transparent 1px 4px); } .ds-load-key-label { font-family: var(--font-data, 'Martian Mono Variable', ui-monospace, monospace); font-size: 9px; letter-spacing: 0.05em; text-transform: uppercase; color: var(--ink-3, #7b8d87); }"
+    },
+    {
+      "name": "Pitch Sheet Row",
+      "kind": "card",
+      "refersTo": "sheet-button",
+      "description": "The second material. One drill on the printout: clock, hatched load mark, name and note, minutes and load. Darker inks that survive daylight and monochrome print.",
+      "html": "<div class=\"ds-sheet\"><div class=\"ds-sheet-row\"><span class=\"ds-sheet-clock\">18:20</span><span class=\"ds-sheet-mark\" data-load=\"high\"></span><span class=\"ds-sheet-body\"><span class=\"ds-sheet-name\">Ruck contest — 3 v 2</span><span class=\"ds-sheet-note\">Two channels, live cleanout, coach calls the seal.</span></span><span class=\"ds-sheet-side\"><span class=\"ds-sheet-mins\">20m</span><span class=\"ds-sheet-load\" data-load=\"high\">High</span></span></div></div>",
+      "css": ".ds-sheet { color-scheme: light; background: var(--paper, #f1efe7); color: var(--paper-ink, #121c1a); padding: 16px; background-image: repeating-linear-gradient(to bottom, rgba(18,28,26,0.04) 0 1px, transparent 1px 36px); } .ds-sheet-row { display: grid; grid-template-columns: 76px 10px minmax(0,1fr) auto; align-items: start; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--paper-rule, rgba(18,28,26,0.16)); font-family: var(--font-ui, 'Archivo Variable', ui-sans-serif, system-ui, sans-serif); } .ds-sheet-clock { font-family: var(--font-data, 'Martian Mono Variable', ui-monospace, monospace); font-variant-numeric: tabular-nums; font-size: 19px; font-weight: 600; line-height: 1.2; letter-spacing: -0.03em; } .ds-sheet-mark { align-self: stretch; min-height: 26px; border: 1px solid var(--paper-load-high, #bd3f16); background-color: rgba(189,63,22,0.14); background-image: repeating-linear-gradient(45deg, var(--paper-load-high, #bd3f16) 0 1px, transparent 1px 4px); } .ds-sheet-body { display: flex; flex-direction: column; gap: 3px; min-width: 0; } .ds-sheet-name { font-size: 19px; font-weight: 500; line-height: 1.28; letter-spacing: -0.012em; } .ds-sheet-note { font-size: 14px; line-height: 1.45; color: var(--paper-ink-2, #4c5b56); } .ds-sheet-side { display: flex; align-items: center; gap: 8px; } .ds-sheet-mins { font-family: var(--font-data, 'Martian Mono Variable', ui-monospace, monospace); font-variant-numeric: tabular-nums; font-size: 17px; font-weight: 600; } .ds-sheet-load { font-family: var(--font-data, 'Martian Mono Variable', ui-monospace, monospace); font-size: 9.5px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; padding: 2px 5px; border: 1px solid currentColor; line-height: 1; color: var(--paper-load-high, #bd3f16); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Session Telemetry",
+    "overview": "RugbyPhase does not draw a list of tasks; it draws a chart of an evening. The session is plotted down a calibrated minute axis, and every drill is a block whose height is its duration. Editing the plan edits the plot. This is the whole system in one sentence, and every other decision exists to keep that sentence true: geometry is data, so nothing may be sized for looks when it could be sized for minutes.\n\nThe surface reads as a lab instrument. A near-black graphite ground carries a live 5/15-minute graph ruling; bone-white ink sits on it; hairline rules in a cool desaturated green-grey separate everything. There are no rounded corners anywhere in the build, no drop shadows at rest, no soft cards. Depth comes from four stepped tonal grounds and from where a rule is drawn, never from a blur. Colour is rationed hard: a cold-to-hot load ramp (blue, amber, orange) belongs to data, one instrument teal belongs to live and focused things, one alert orange-red belongs to over-budget. Nothing else is coloured.\n\nThe system deliberately ships in two materials. The instrument ground is the app: dark, dense, built for a desk. The printout ground is the pitch sheet: a warm bone paper with its own faint plotter ruling, darker load inks that survive daylight and a black-ink print, generous type sizes, and its own focus and selection colours. They are not a light theme and a dark theme; they are two materials in one system, and a coach moves from one to the other when they leave the desk for the field.",
+    "keyCharacteristics": [
+      "Time is a real distance: one minute is --px-per-min pixels (7 desktop, 5.4 under 900px), and the graph grid is derived from it.",
+      "Zero radius. Every surface is a hairline-ruled rectangle.",
+      "Load is triple-encoded — hue, hatch density, and a text chip — so it survives greyscale and colour vision deficiency.",
+      "Teal --signal is reserved for live/interactive state and never carries a data value.",
+      "Three faces, three jobs: Archivo reads, Barlow Condensed stencils, Martian Mono measures.",
+      "Two materials: graphite instrument and bone printout, one token set."
+    ],
+    "rules": [
+      { "name": "The Data-Only Ramp Rule", "body": "Blue, amber and orange encode load and nothing else. They never mark a state, a hover, a selection, a brand moment, or a decoration. If a value is not a load, it does not get a ramp colour.", "section": "colors" },
+      { "name": "The Reserved Signal Rule", "body": "Teal means live, focused, or in-hand. It never carries a data value. A screen where teal and the load ramp could be confused for the same channel is a broken screen.", "section": "colors" },
+      { "name": "The Alarm Silence Rule", "body": "Alert orange-red appears only when the session exceeds its budget. A screen with nothing wrong on it contains no alert colour at all.", "section": "colors" },
+      { "name": "The Two Materials Rule", "body": "The instrument ground and the printout ground are one system in two materials, not two themes. The paper material re-declares color-scheme: light, its own ::selection, its own focus outline, and the darkened load inks; it never borrows --ink or --rule from the instrument set.", "section": "colors" },
+      { "name": "The Every Figure Is a Measurement Rule", "body": "Any number a coach could act on — a duration, a clock time, a total, an axis tick, a date — is set in Martian Mono with tabular figures (.fig). Numbers set in the reading face read as prose and are wrong here.", "section": "typography" },
+      { "name": "The Stencil-Is-a-Zone-Label Rule", "body": "Barlow Condensed uppercase marks a zone, a section, or a field's name. It is never a sentence, never a paragraph, and never an editorial kicker or eyebrow above a heading.", "section": "typography" },
+      { "name": "The Sentence-Case Prose Rule", "body": "Sentences are set in the reading face at sentence case. Uppercase is a label device, not an emphasis device.", "section": "typography" },
+      { "name": "The Minute Is a Distance Rule", "body": "--px-per-min is geometry, not decoration. Every vertical dimension in the plot derives from it, and the graph ground's ruling is computed from it (--px-per-min x 5 minor, x 15 major). Never hard-code a block height, a zone height, or a grid step.", "section": "layout" },
+      { "name": "The Hit Area Grows, the Mark Does Not Rule", "body": "On touch, controls inside the plot keep their drawn size and gain reach through an invisible inset pseudo-element. Enlarging the drawn control would distort the coordinate space.", "section": "layout" },
+      { "name": "The Flat Instrument Rule", "body": "No surface is lifted at rest. Depth is a tonal step plus a hairline. A shadow is permitted only as a response to a live state — selection, focus, or drag.", "section": "elevation" },
+      { "name": "The Ring Is Inset Rule", "body": "Selection and focus on a plotted block are drawn inside its bounds. An outset ring would make the block read a pixel taller than its minutes, and the plot would lie.", "section": "elevation" },
+      { "name": "The No-Card Rule", "body": "There are no rounded, filled, shadowed cards in this system. Grouping is done with a rule and a tonal step. If something looks like a card, it is wrong.", "section": "shapes" },
+      { "name": "The Dashed-Means-Absent Rule", "body": "A dashed hairline means empty, provisional, or a boundary. Solid hairlines are structure. Do not use dashes decoratively.", "section": "shapes" }
+    ],
+    "dos": [
+      "Do derive every vertical dimension in the plot from --px-per-min (7 / 5.4). A minute is a distance; the plot must never lie about duration.",
+      "Do encode load three ways at once — hue, hatch gap (11px / 6.5px / 4px), and the text chip — so the value survives greyscale, a monochrome printout, and colour vision deficiency.",
+      "Do reserve teal --signal for live, focused, in-hand state, and reserve alert for over-budget only.",
+      "Do set every number in Martian Mono with tabular figures (.fig), and every zone or section label in Barlow Condensed uppercase (.stencil).",
+      "Do build groupings from a tonal step plus a hairline rule, with 0 radius, on the 4px spacing rhythm.",
+      "Do draw selection and focus rings inset on plotted blocks so they never change a block's height.",
+      "Do give the paper material its own ink, rule, load and focus colours; never let it inherit the instrument set.",
+      "Do grow touch reach with an invisible inset pseudo-element rather than by enlarging the drawn control.",
+      "Do keep motion at 140ms --ease-out for state, and honour prefers-reduced-motion."
+    ],
+    "donts": [
+      "Don't use a ramp colour (blue / amber / orange) for anything that is not a load value — no hovers, no brand moments, no decoration.",
+      "Don't use teal to represent a data value; it would collide with the load channel.",
+      "Don't introduce a border-radius, a filled card, or an ambient drop shadow. Depth is tonal; shadows are permitted only for selection, focus, and drag.",
+      "Don't set a sentence in Barlow Condensed, and don't put an uppercase stencil label above a heading as an editorial kicker or eyebrow.",
+      "Don't let a block grow to fit its content. Content is revealed by density tier; the height belongs to the minutes.",
+      "Don't show alert colour on a session that fits its budget.",
+      "Don't use dashed rules decoratively — a dash means empty, provisional, or a limit.",
+      "Don't hard-code a grid step, a block height, or an axis measurement that could be computed from --px-per-min."
+    ]
+  }
+}
